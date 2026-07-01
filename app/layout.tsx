@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Poppins, Inter } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import StickyMobileCTA from "@/components/layout/StickyMobileCTA";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -26,7 +29,10 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={`${poppins.variable} ${inter.variable} font-body text-ink bg-surface`}>
-        {children}
+        <Header />
+        <main className="pb-16 md:pb-0">{children}</main>
+        <Footer />
+        <StickyMobileCTA />
       </body>
     </html>
   );
