@@ -20,7 +20,7 @@ export default function NotreEquipePage() {
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <div className="grid gap-6 sm:grid-cols-2">
           {MONITEURS.map((moniteur) => (
-            <div key={moniteur.nom} className="rounded-lg bg-surface p-6">
+            <div key={moniteur.specialite} className="rounded-lg bg-surface p-6">
               <div className="h-32 w-full rounded-md bg-ink/10" aria-hidden="true" />
               <p className="mt-4 font-heading text-lg font-semibold text-ink">{moniteur.nom}</p>
               <p className="mt-1 font-body text-sm text-ink/70">{moniteur.specialite}</p>
