@@ -1,8 +1,89 @@
+import FormuleGroup from "@/components/pricing/FormuleGroup";
+import CpfNotice from "@/components/pricing/CpfNotice";
+
+const GROUPS = [
+  {
+    title: "Permis B",
+    formules: [
+      { title: "Sans le code", price: "1300 €" },
+      { title: "Avec le code", price: "1450 €", highlighted: true },
+    ],
+  },
+  {
+    title: "Conduite Accompagnée (AAC)",
+    formules: [
+      { title: "Sans le code", price: "1350 €" },
+      { title: "Avec le code", price: "1500 €" },
+    ],
+  },
+  {
+    title: "Boîte Automatique",
+    formules: [
+      { title: "Sans le code", price: "950 €" },
+      { title: "Avec le code", price: "1250 €" },
+    ],
+  },
+  {
+    title: "Code de la route",
+    formules: [{ title: "Code seul", price: "450 €" }],
+  },
+];
+
 export default function TarifsPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="font-heading text-3xl font-bold text-primary">Nos Tarifs</h1>
-      <p className="mt-4 font-body text-ink/70">Pricing cards à venir (sous-projet 2).</p>
+      <h1 className="font-heading text-3xl font-bold text-primary">Nos tarifs, en toute transparence</h1>
+      <p className="mt-4 font-body text-ink/70">
+        Prix TTC, aucun frais caché. Chaque formule inclut l&apos;évaluation de départ et le suivi
+        personnalisé.
+      </p>
+
+      {GROUPS.map((group) => (
+        <FormuleGroup key={group.title} title={group.title} formules={group.formules} />
+      ))}
+
+      <div className="mt-4">
+        <CpfNotice />
+      </div>
+
+      <div id="formulaire" className="mt-12 rounded-lg bg-white p-6">
+        <h2 className="font-heading text-xl font-semibold text-ink">Choisir votre formule</h2>
+        <p className="mt-1 font-body text-sm text-ink/60">
+          Formulaire à titre indicatif — envoi non actif pour le moment.
+        </p>
+        <form className="mt-4 grid gap-4 sm:grid-cols-2">
+          <input
+            type="text"
+            placeholder="Nom"
+            className="rounded-md border border-ink/20 px-3 py-2 font-body text-sm"
+          />
+          <input
+            type="tel"
+            placeholder="Téléphone"
+            className="rounded-md border border-ink/20 px-3 py-2 font-body text-sm"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            className="rounded-md border border-ink/20 px-3 py-2 font-body text-sm sm:col-span-2"
+          />
+          <select className="rounded-md border border-ink/20 px-3 py-2 font-body text-sm sm:col-span-2">
+            <option>Permis B avec le code</option>
+            <option>Permis B sans le code</option>
+            <option>AAC avec le code</option>
+            <option>AAC sans le code</option>
+            <option>Boîte Automatique avec le code</option>
+            <option>Boîte Automatique sans le code</option>
+            <option>Code seul</option>
+          </select>
+          <button
+            type="button"
+            className="rounded-md bg-accent px-6 py-2 font-body text-sm font-semibold text-ink hover:opacity-90 sm:col-span-2"
+          >
+            Envoyer ma demande
+          </button>
+        </form>
+      </div>
     </section>
   );
 }
