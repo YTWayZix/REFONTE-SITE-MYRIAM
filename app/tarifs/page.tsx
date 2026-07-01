@@ -1,35 +1,30 @@
 import FormuleGroup from "@/components/pricing/FormuleGroup";
 import CpfNotice from "@/components/pricing/CpfNotice";
+import { getFormules } from "@/lib/sanity/client";
 
-const GROUPS = [
-  {
-    title: "Permis B",
-    formules: [
-      { title: "Sans le code", price: "1300 €" },
-      { title: "Avec le code", price: "1450 €", highlighted: true },
-    ],
-  },
-  {
-    title: "Conduite Accompagnée (AAC)",
-    formules: [
-      { title: "Sans le code", price: "1350 €" },
-      { title: "Avec le code", price: "1500 €" },
-    ],
-  },
-  {
-    title: "Boîte Automatique",
-    formules: [
-      { title: "Sans le code", price: "950 €" },
-      { title: "Avec le code", price: "1250 €" },
-    ],
-  },
-  {
-    title: "Code de la route",
-    formules: [{ title: "Code seul", price: "450 €" }],
-  },
+export const revalidate = 60;
+
+const FILIERE_ORDER = [
+  "Permis B",
+  "Conduite Accompagnée (AAC)",
+  "Boîte Automatique",
+  "Code de la route",
 ];
 
-export default function TarifsPage() {
+export default async function TarifsPage() {
+  const formules = await getFormules();
+
+  const groups = FILIERE_ORDER.map((filiere) => ({
+    title: filiere,
+    formules: formules
+      .filter((f) => f.filiere === filiere)
+      .map((f) => ({
+        title: f.variante,
+        price: `${f.prix} €`,
+        highlighted: f.misEnAvant,
+      })),
+  })).filter((group) => group.formules.length > 0);
+
   return (
     <section className="mx-auto max-w-6xl px-4 py-16">
       <h1 className="font-heading text-3xl font-bold text-primary">Nos tarifs, en toute transparence</h1>
@@ -38,7 +33,7 @@ export default function TarifsPage() {
         personnalisé.
       </p>
 
-      {GROUPS.map((group) => (
+      {groups.map((group) => (
         <FormuleGroup key={group.title} title={group.title} formules={group.formules} />
       ))}
 
