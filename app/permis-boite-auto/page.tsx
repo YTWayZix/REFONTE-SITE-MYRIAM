@@ -1,5 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import PageHero from "@/components/content/PageHero";
+
+export const metadata: Metadata = {
+  title: "Permis Boîte Automatique à Agen : plus rapide, moins de stress",
+  description:
+    "Formation réduite (13h), conduite simplifiée, accès facilité aux métiers de la conduite (VTC, livraison).",
+};
 
 export default function PermisBoiteAutoPage() {
   return (

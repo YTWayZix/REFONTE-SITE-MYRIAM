@@ -1,5 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import PageHero from "@/components/content/PageHero";
+
+export const metadata: Metadata = {
+  title: "Conduite Accompagnée (AAC) à Agen dès 15 ans",
+  description:
+    "Réduisez votre période probatoire de 3 ans à 2 ans avec la Conduite Accompagnée à Agen. Formules avec ou sans le code.",
+};
 
 export default function PermisAacPage() {
   return (

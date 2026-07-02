@@ -1,5 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import PageHero from "@/components/content/PageHero";
+
+export const metadata: Metadata = {
+  title: "Code de la route à Agen : stage intensif 4 jours ou suivi classique",
+  description:
+    "Révisez le code de la route à Agen : stage intensif 4 jours ou suivi classique avec accès parent en temps réel.",
+};
 
 export default function CodeDeLaRoutePage() {
   return (

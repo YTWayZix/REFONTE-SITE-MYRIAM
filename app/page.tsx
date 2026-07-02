@@ -1,6 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import TrustBadges from "@/components/home/TrustBadges";
+
+export const metadata: Metadata = {
+  title: "Auto-École Myriam à Agen — Permis B, AAC, Boîte Auto, Code",
+  description:
+    "Auto-école à Agen face aux lycées Palissy et De Baudre. Permis B, Conduite Accompagnée, Boîte Automatique, Code de la route. Devis et inscription en ligne.",
+};
 
 const WHY_US = [
   "Taux de réussite au-dessus de la moyenne départementale",

@@ -1,5 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import PageHero from "@/components/content/PageHero";
+
+export const metadata: Metadata = {
+  title: "Permis B à Agen : code et conduite avec suivi personnalisé",
+  description:
+    "Formation complète au Permis B à Agen : code, heures de conduite, examen. Suivi personnalisé, moniteurs diplômés d'État.",
+};
 
 export default function PermisBPage() {
   return (
