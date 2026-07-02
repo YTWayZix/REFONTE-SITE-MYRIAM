@@ -1,4 +1,10 @@
 import PageHero from "@/components/content/PageHero";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Avis & Résultats — Auto-École Myriam Agen",
+  description: "Taux de réussite et avis de nos élèves à l'auto-école Myriam, Agen.",
+};
 
 const TEMOIGNAGES = [
   {

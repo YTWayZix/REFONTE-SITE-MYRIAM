@@ -1,6 +1,13 @@
 import FormuleGroup from "@/components/pricing/FormuleGroup";
 import CpfNotice from "@/components/pricing/CpfNotice";
 import { getFormules } from "@/lib/sanity/client";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Tarifs auto-école à Agen — Permis B, AAC, Boîte Auto, Code",
+  description:
+    "Tous nos tarifs en toute transparence : Permis B, Conduite Accompagnée, Boîte Automatique, Code de la route. Prix TTC.",
+};
 
 export const revalidate = 60;
 

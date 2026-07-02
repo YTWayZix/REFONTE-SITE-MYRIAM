@@ -1,5 +1,12 @@
 import PageHero from "@/components/content/PageHero";
 import { ADDRESS, EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/constants";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contactez l'auto-école Myriam à Agen — Réponse sous 24h",
+  description:
+    "Contactez l'auto-école Myriam à Agen : téléphone, email, formulaire de contact, plan d'accès.",
+};
 
 export default function ContactPage() {
   return (

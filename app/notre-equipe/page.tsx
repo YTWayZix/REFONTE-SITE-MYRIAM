@@ -1,4 +1,11 @@
 import PageHero from "@/components/content/PageHero";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Notre équipe — Auto-École Myriam Agen",
+  description:
+    "Découvrez nos moniteurs diplômés d'État et notre flotte de véhicules manuels et automatiques à Agen.",
+};
 
 const MONITEURS = [
   { nom: "Moniteur à confirmer avec la direction", specialite: "Permis B / AAC" },

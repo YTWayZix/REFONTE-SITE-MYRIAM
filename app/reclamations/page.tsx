@@ -1,5 +1,12 @@
 import PageHero from "@/components/content/PageHero";
 import { EMAIL, PHONE_DISPLAY } from "@/lib/constants";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Réclamations — Auto-École Myriam",
+  description:
+    "Procédure de réclamation de l'auto-école Myriam, établissement agréé par la préfecture.",
+};
 
 export default function ReclamationsPage() {
   return (

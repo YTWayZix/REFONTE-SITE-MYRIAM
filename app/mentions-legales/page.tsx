@@ -1,5 +1,12 @@
 import PageHero from "@/components/content/PageHero";
 import { EMAIL, SITE_NAME } from "@/lib/constants";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Mentions légales — Auto-École Myriam",
+  description:
+    "Mentions légales de l'auto-école Myriam : éditeur, hébergeur, propriété intellectuelle, données personnelles.",
+};
 
 export default function MentionsLegalesPage() {
   return (
