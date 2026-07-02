@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import StickyMobileCTA from "@/components/layout/StickyMobileCTA";
+import LocalBusinessSchema from "@/components/seo/LocalBusinessSchema";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -19,8 +20,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Auto-École Myriam — Agen",
-  description: "Permis B, Conduite Accompagnée, Boîte Automatique, Code de la route à Agen.",
+  metadataBase: new URL("https://www.autoecolemyriam.fr"),
+  title: {
+    default: "Auto-École Myriam à Agen — Permis B, AAC, Boîte Auto, Code",
+    template: "%s | Auto-École Myriam",
+  },
+  description:
+    "Auto-école à Agen face aux lycées Palissy et De Baudre. Permis B, Conduite Accompagnée, Boîte Automatique, Code de la route. Devis et inscription en ligne.",
 };
 
 export default function RootLayout({
@@ -29,6 +35,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={`${poppins.variable} ${inter.variable} font-body text-ink bg-surface`}>
+        <LocalBusinessSchema />
         <Header />
         <main className="pb-16 md:pb-0">{children}</main>
         <Footer />
